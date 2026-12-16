@@ -10,6 +10,6 @@ Fungsionalitas khusus.
 3. Menampilkan komunitas dengan anggota terbanyak per kategori.
 4. Membatasi satu mahasiswa maksimal bergabung dengan 3 komunitas.
 Fungsionalitas saran (opsional).
-Rekomendasi komunitas yang banyak diikuti mahasiswa seprodi.
-Penentuan ketua komunitas dari anggota dengan poin tertinggi.
-Rekap keaktifan per angkatan.
+-Rekomendasi komunitas yang banyak diikuti mahasiswa seprodi.
+-Penentuan ketua komunitas dari anggota dengan poin tertinggi.
+-Rekap keaktifan per angkatan.
