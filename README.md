@@ -3,6 +3,7 @@ Setiap topik wajib memakai dua struktur data: Binary Search Tree (BST) dan Multi
 Fungsionalitas di bawah ini berlaku umum untuk semua topik, sedangkan fungsionalitas
 khusus dicantumkan per topik.
 Fungsionalitas umum MLL
+
 1. Menambah elemen parent, child, dan relasi (cara insert harus berbeda antar-list,
 misalnya insert first dan insert last).
 2. Menghapus elemen parent beserta relasinya, menghapus elemen child beserta
@@ -11,12 +12,14 @@ relasinya, dan menghapus relasi tertentu.
 berelasi.
 4. Menampilkan seluruh parent beserta child-nya, dan seluruh child beserta parent-nya.
 5. Menghitung jumlah child dari parent tertentu dan jumlah parent dari child tertentu.
+
 Fungsionalitas umum BST
 1. Insert node berdasarkan key yang ditentukan pada tiap topik.
 2. Mencari node berdasarkan key.
 3. Menghapus node (kasus daun, satu anak, dan dua anak).
 4. Traversal in-order, pre-order, dan post-order.
 5. Menampilkan nilai minimum, maksimum, tinggi pohon, dan jumlah node.
+
 Batasan teknis (mengacu instruksi): ADT dasar list tidak boleh dimodifikasi; tidak boleh
 ada break/return di dalam perulangan; semua subprogram berparameter (tanpa variabel
 global) dan dilengkapi I.S./F.S.; library yang boleh dipakai hanya untuk I/O, string, boolean,
