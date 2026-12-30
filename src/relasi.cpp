@@ -104,18 +104,3 @@ bool deleteRelasi(adrMahasiswa mhs, adrKomunitas K, adrBST &root) {
     }
     return success;
 }
-
-bool tambahPoinKeaktifan(adrMahasiswa mhs, adrKomunitas K, adrBST &root, int tambahanPoin) {
-    bool success = false;
-    if (mhs != NULL && K != NULL && tambahanPoin > 0) {
-        adrRelasi r = findRelasi(mhs, K);
-        if (r != NULL) {
-            int poinLama = hitungTotalPoinMahasiswa(mhs);
-            r->info.poinKeaktifan = r->info.poinKeaktifan + tambahanPoin;
-            int poinBaru = hitungTotalPoinMahasiswa(mhs);
-            updateBST(root, poinLama, poinBaru, mhs);
-            success = true;
-        }
-    }
-    return success;
-}

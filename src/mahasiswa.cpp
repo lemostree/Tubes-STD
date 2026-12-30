@@ -58,45 +58,6 @@ int hitungTotalPoinMahasiswa(adrMahasiswa mhs) {
     return total;
 }
 
-bool deleteMahasiswa(ListMahasiswa &L, adrBST &root, string nim) {
-    bool success = false;
-    adrMahasiswa curr = L.first;
-    adrMahasiswa prev = NULL;
-    bool found = false;
-
-    while (curr != NULL && !found) {
-        if (curr->info.nim == nim) {
-            found = true;
-        } else {
-            prev = curr;
-            curr = curr->next;
-        }
-    }
-
-    if (found) {
-
-        int totalPoin = hitungTotalPoinMahasiswa(curr);
-        deleteBST(root, totalPoin, curr->info.nim);
-
-        adrRelasi r = curr->firstRelasi;
-        while (r != NULL) {
-            adrRelasi hapusR = r;
-            r = r->next;
-            delete hapusR;
-        }
-        curr->firstRelasi = NULL;
-
-        if (prev == NULL) {
-            L.first = curr->next;
-        } else {
-            prev->next = curr->next;
-        }
-        delete curr;
-        success = true;
-    }
-    return success;
-}
-
 void showAllMahasiswaWithKomunitas(ListMahasiswa L) {
     if (isEmptyMahasiswa(L)) {
         cout << "  (Belum ada data mahasiswa)" << endl;
@@ -125,57 +86,6 @@ void showAllMahasiswaWithKomunitas(ListMahasiswa L) {
             }
             m = m->next;
             no = no + 1;
-        }
-    }
-}
-
-static bool isAngkatanProcessedBefore(ListMahasiswa L, adrMahasiswa target, int angkatan) {
-    adrMahasiswa p = L.first;
-    bool seen = false;
-    while (p != NULL && p != target && !seen) {
-        if (p->info.angkatan == angkatan) {
-            seen = true;
-        } else {
-            p = p->next;
-        }
-    }
-    return seen;
-}
-
-void rekapKeaktifanPerAngkatan(ListMahasiswa L) {
-    if (isEmptyMahasiswa(L)) {
-        cout << "  (Belum ada data mahasiswa)" << endl;
-    } else {
-        cout << "  " << left << setw(12) << "Angkatan"
-             << setw(14) << "Jml Mhs"
-             << setw(14) << "Total Poin"
-             << "Rata-rata Poin" << right << endl;
-        cout << "  ------------------------------------------------------" << endl;
-
-        adrMahasiswa m = L.first;
-        while (m != NULL) {
-            int ang = m->info.angkatan;
-            if (!isAngkatanProcessedBefore(L, m, ang)) {
-                int jmlMhs = 0;
-                int sumPoin = 0;
-                adrMahasiswa q = m;
-                while (q != NULL) {
-                    if (q->info.angkatan == ang) {
-                        jmlMhs = jmlMhs + 1;
-                        sumPoin = sumPoin + hitungTotalPoinMahasiswa(q);
-                    }
-                    q = q->next;
-                }
-                double rata = 0.0;
-                if (jmlMhs > 0) {
-                    rata = static_cast<double>(sumPoin) / jmlMhs;
-                }
-                cout << "  " << left << setw(12) << ang
-                     << setw(14) << jmlMhs
-                     << setw(14) << sumPoin
-                     << fixed << setprecision(2) << rata << right << endl;
-            }
-            m = m->next;
         }
     }
 }
